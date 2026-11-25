@@ -4,7 +4,7 @@ Donate link: https://ays-pro.com/
 Tags: survey, feedback, form, questionnaire, form builder
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 5.2.4.4
+Stable tag: 5.2.4.5
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -330,6 +330,10 @@ max_input_time 600
 post_max_size 256M
 
 == Changelog ==
+
+= 5.2.4.5 ( Nov 24, 2026 ) =
+* Improved: Made some changes to the admin dashboard
+* Tested: Compatible up to WordPress 7.1.5
 
 = 5.2.4.4 ( Nov 12, 2026 ) =
 * Added: Survey title shortcode to the General Settings page
