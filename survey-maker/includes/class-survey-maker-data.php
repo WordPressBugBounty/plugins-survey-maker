@@ -821,6 +821,16 @@ class Survey_Maker_Data {
         return $survey;
     }
 
+    public static function get_survey_author_id( $id ){
+        global $wpdb;
+        $surveys_table = esc_sql( $wpdb->prefix . SURVEY_MAKER_DB_PREFIX . "surveys" );
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom plugin table; the table name is built from $wpdb->prefix and escaped with esc_sql().
+        $author_id = $wpdb->get_row( $wpdb->prepare( "SELECT author_id FROM {$surveys_table} WHERE id = %d", absint( $id ) ) );
+
+        return $author_id;
+    }
+
     public static function get_survey_category_by_id( $id ){
         global $wpdb;
         $survey_cat_table = esc_sql( $wpdb->prefix . SURVEY_MAKER_DB_PREFIX . "survey_categories" );

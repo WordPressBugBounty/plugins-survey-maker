@@ -28,6 +28,7 @@ class Ays_Survey_Maker_Extra_Shortcodes_Public {
             "sections_count" ,
             "questions_count" ,
             "categories_count" ,
+            "current_author" ,
         );
 
         foreach($shortcodes as $shortcode){
@@ -555,6 +556,71 @@ class Ays_Survey_Maker_Extra_Shortcodes_Public {
         /*
     ==========================================
         Show users lastname | End
+    ==========================================
+    */
+
+    /*
+    ==========================================
+    Show current survey author | Start
+    ==========================================
+    */
+
+    public function ays_generate_current_author_method( $attr ) {
+
+        $id = (isset($attr['id']) && $attr['id'] != '') ? absint( sanitize_text_field($attr['id']) ) : null;
+
+        if (is_null($id) || $id == 0 ) {
+            $survey_author = "";
+            return str_replace(array("\r\n", "\n", "\r"), "\n", $survey_author);
+        }
+
+        $unique_id = uniqid();
+        $this->unique_id = $unique_id;
+        $this->unique_id_in_class = $unique_id;
+
+        $survey_author = "";
+        if(is_user_logged_in()){
+            $survey_author = $this->ays_generate_current_survey_author_html( $id );
+        }
+        return str_replace(array("\r\n", "\n", "\r"), "\n", $survey_author);
+    }
+
+    public function ays_generate_current_survey_author_html( $id ) {
+
+        if ( empty( $id ) || ! is_numeric( $id ) ) {
+            return '';
+        }
+
+        $results = Survey_Maker_Data::get_survey_author_id( $id );
+
+        if ( empty( $results ) || ! isset( $results->author_id ) || empty( $results->author_id ) ) {
+            return '';
+        }
+
+        $current_survey_user_data = get_userdata( $results->author_id );
+
+        if ( ! $current_survey_user_data ) {
+            return '';
+        }
+
+        $survey_author = '';
+
+        if ( ! empty( $current_survey_user_data->display_name ) ) {
+            $survey_author = sanitize_text_field( $current_survey_user_data->display_name );
+        }
+
+        $html  = '<span class="' . esc_attr( $this->html_name_prefix . 'current-survey-author' ) . '"';
+        $html .= ' id="' . esc_attr( $this->html_name_prefix . 'current-survey-author-' . $this->unique_id_in_class ) . '"';
+        $html .= ' data-id="' . esc_attr( $this->unique_id ) . '">';
+        $html .= esc_html( $survey_author );
+        $html .= '</span>';
+
+        return $html;
+    }    
+
+    /*
+    ==========================================
+        Show current survey author | End
     ==========================================
     */
 }
