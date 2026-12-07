@@ -1562,6 +1562,25 @@ if ( ! defined( 'ABSPATH' ) ) {
                                 <div class="col-sm-12" style="padding:20px;">
                                     <div class="form-group row">
                                         <div class="col-sm-4">
+                                            <label for="ays_survey_show_modified_date">
+                                                <?php echo esc_html__( "Show survey modified date", "survey-maker" ); ?>
+                                                <a class="ays_help" data-toggle="tooltip" title="<?php echo esc_attr( __("You need to insert Your Survey ID in the shortcode. It will show the last modified date of the particular survey. If there is no survey available/found with that particular Survey ID, the shortcode will be empty.","survey-maker") ); ?>">
+                                                    <i class="ays_fa ays_fa_info_circle"></i>
+                                                </a>
+                                            </label>
+                                            <span class="ays_survey_small_hint_text"><?php echo esc_html__( "You need to insert Your Survey ID in the shortcode. It will show the last modified date of the particular survey.", "survey-maker" ); ?></span>
+                                        </div>
+                                        <div class="col-sm-8">
+                                            <input type="text" id="ays_survey_show_modified_date" class="ays-text-input" onclick="this.setSelectionRange(0, this.value.length)" readonly="" value='[ays_survey_modified_date id="Your_Survey_ID"]'>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="form-group row" style="padding:0px;margin:0;">
+                                <div class="col-sm-12" style="padding:20px;">
+                                    <div class="form-group row">
+                                        <div class="col-sm-4">
                                             <label for="ays_survey_current_author">
                                                 <?php echo esc_html__( "Show current survey author", "survey-maker" ); ?>
                                                 <a class="ays_help" data-toggle="tooltip" title="<?php echo esc_attr( __("You need to insert Your Survey ID in the shortcode. It will show the current author of the particular survey.","survey-maker") ); ?>">

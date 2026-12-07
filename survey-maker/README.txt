@@ -3,8 +3,8 @@ Contributors: ays-pro
 Donate link: https://ays-pro.com/
 Tags: survey, feedback, form, questionnaire, form builder
 Requires at least: 5.0
-Tested up to: 7.1
-Stable tag: 5.2.4.6
+Tested up to: 7.2
+Stable tag: 5.2.4.7
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -330,6 +330,11 @@ max_input_time 600
 post_max_size 256M
 
 == Changelog ==
+
+= 5.2.4.7 ( Dec 07, 2026 ) =
+* Added: Survey modified date shortcode to the General Settings page
+* Added: WPML compatibility for the Survey Maker block
+* Tested: Compatible up to WordPress 7.2
 
 = 5.2.4.6 ( Dec 01, 2026 ) =
 * Added: Current survey author shortcode to the General Settings page

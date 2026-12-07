@@ -25,6 +25,7 @@ class Ays_Survey_Maker_Extra_Shortcodes_Public {
             "passed_users_count" ,
             "title" ,
             "creation_date" ,
+            "modified_date" ,
             "sections_count" ,
             "questions_count" ,
             "categories_count" ,
@@ -323,6 +324,51 @@ class Ays_Survey_Maker_Extra_Shortcodes_Public {
 
     /*
     ==========================================
+        Survey show modified date | Start
+    ==========================================
+    */
+    public function ays_generate_modified_date_method( $attr ){
+
+        $id = (isset($attr['id']) && $attr['id'] != '') ? absint( sanitize_text_field($attr['id']) ) : null;
+        $this->default_texts = Survey_Maker_Data::ays_set_default_texts( $this->plugin_name, array() );
+
+        if (is_null($id) || $id == 0 ) {
+            $survey_modified_date_html = "<p class='wrong_shortcode_text' style='color:red;'>" . esc_html( $this->default_texts['wrongShortcode'] ) . "</p>";
+            return str_replace(array("\r\n", "\n", "\r"), "\n", $survey_modified_date_html);
+        }
+
+        $unique_id = uniqid();
+        $this->unique_id = $unique_id;
+        $this->unique_id_in_class = $id . "-" . $unique_id;
+
+        $survey_modified_date_html = $this->ays_survey_modified_date_html( $id );
+        return str_replace(array("\r\n", "\n", "\r"), "\n", $survey_modified_date_html);
+    }
+
+    public function ays_survey_modified_date_html( $id ){
+
+        $results = $this->get_curent_survey_modified_date( $id );
+
+        if ( is_null( $results ) ) {
+            return '';
+        }
+
+        $html  = '<span class="' . esc_attr( $this->html_name_prefix . 'modified-date-box' ) . '"';
+        $html .= ' id="' . esc_attr( $this->html_name_prefix . 'modified-date-box-' . $this->unique_id_in_class ) . '"';
+        $html .= ' data-id="' . esc_attr( $this->unique_id ) . '">';
+        $html .= esc_html( $results );
+        $html .= '</span>';
+
+        return $html;
+    }
+    /*
+    ==========================================
+        Survey show modified date | End
+    ==========================================
+    */
+
+    /*
+    ==========================================
         Survey show sections count | Start
     ==========================================
     */
@@ -459,6 +505,32 @@ class Ays_Survey_Maker_Extra_Shortcodes_Public {
         }
 
         return sanitize_text_field( $results );
+    }
+
+    public function get_curent_survey_modified_date( $id ){
+        global $wpdb;
+
+        $surveys_table = esc_sql( $wpdb->prefix . SURVEY_MAKER_DB_PREFIX . "surveys" );
+
+        if ( is_null( $id ) || $id == 0 ) {
+            return null;
+        }
+
+        $id = absint( $id );
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom plugin table; the table name is built from $wpdb->prefix and escaped with esc_sql().
+        $results = $wpdb->get_var( $wpdb->prepare( "SELECT `date_modified` FROM `{$surveys_table}` WHERE `id` = %d AND `status` != 'trashed'", $id ) );
+
+        if ( is_null( $results ) || $results == "" || strpos( $results, '1000-01-01' ) === 0 || strpos( $results, '0000-00-00' ) === 0 ) {
+            return null;
+        }
+
+        $timestamp = strtotime( $results );
+        if ( $timestamp === false ) {
+            return null;
+        }
+
+        return date_i18n( get_option( 'date_format' ), $timestamp );
     }
 
     public function get_curent_survey_title( $id ){
