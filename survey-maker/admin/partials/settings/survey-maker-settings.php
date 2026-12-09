@@ -217,6 +217,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     $wrong_shortcode_text               = (isset($default_texts['wrong_shortcode_text']) && $default_texts['wrong_shortcode_text'] != '') ? stripslashes( esc_attr( $default_texts['wrong_shortcode_text'] ) ) : 'Wrong shortcode initialized';
     $email_validation_error_text        = (isset($default_texts['email_validation_error_text']) && $default_texts['email_validation_error_text'] != '') ? stripslashes( esc_attr( $default_texts['email_validation_error_text'] ) ) : 'Must be a valid email address';
     $redirecting_after_text        = (isset($default_texts['redirecting_after_text']) && $default_texts['redirecting_after_text'] != '') ? stripslashes( esc_attr( $default_texts['redirecting_after_text'] ) ) : 'Redirecting after';
+    $password_placeholder_text     = (isset($default_texts['password_placeholder_text']) && $default_texts['password_placeholder_text'] != '') ? stripslashes( esc_attr( $default_texts['password_placeholder_text'] ) ) : 'Please enter password';
     // Default texts | End
 
     $buttons_texts_res      = ($actions->ays_get_setting('buttons_texts') === false) ? json_encode(array()) : $actions->ays_get_setting('buttons_texts');
@@ -1059,6 +1060,20 @@ if ( ! defined( 'ABSPATH' ) ) {
                             </div>
                             <div class="col-sm-9">
                                 <input type="text" id="ays_survey_redirecting_after_text" name="ays_survey_redirecting_after_text" class="ays-text-input" value='<?php echo esc_attr($redirecting_after_text); ?>'>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="form-group row">
+                            <div class="col-sm-3">
+                                <label for="ays_survey_password_placeholder_text">
+                                    <?php echo esc_html__( "Password field placeholder text", "survey-maker" ); ?>
+                                    <a class="ays_help" data-toggle="tooltip" data-html="true" title="<?php echo esc_attr__('Customize the placeholder text of the password field displayed on the password-protected surveys.', "survey-maker"); ?>">
+                                        <i class="ays_fa ays_fa_info_circle"></i>
+                                    </a>
+                                </label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" id="ays_survey_password_placeholder_text" name="ays_survey_password_placeholder_text" class="ays-text-input" value='<?php echo esc_attr($password_placeholder_text); ?>'>
                             </div>
                         </div>
 

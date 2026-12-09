@@ -65,12 +65,14 @@ class Survey_Maker_Settings_Actions {
             $wrong_shortcode_text               = (isset($_REQUEST[$name_prefix . 'survey_wrong_shortcode_text']) && $_REQUEST[$name_prefix . 'survey_wrong_shortcode_text'] != '') ? sanitize_text_field( wp_unslash( $_REQUEST[$name_prefix . 'survey_wrong_shortcode_text'] ) ) : 'Wrong shortcode initialized';
             $email_validation_error_text        = (isset($_REQUEST[$name_prefix . 'survey_email_validation_error_text']) && $_REQUEST[$name_prefix . 'survey_email_validation_error_text'] != '') ? sanitize_text_field( wp_unslash( $_REQUEST[$name_prefix . 'survey_email_validation_error_text'] ) ) : 'Must be a valid email address';
             $redirecting_after_text             = (isset($_REQUEST[$name_prefix . 'survey_redirecting_after_text']) && $_REQUEST[$name_prefix . 'survey_redirecting_after_text'] != '') ? sanitize_text_field( wp_unslash( $_REQUEST[$name_prefix . 'survey_redirecting_after_text'] ) ) : 'Redirecting after';
+            $password_placeholder_text          = (isset($_REQUEST[$name_prefix . 'survey_password_placeholder_text']) && $_REQUEST[$name_prefix . 'survey_password_placeholder_text'] != '') ? sanitize_text_field( wp_unslash( $_REQUEST[$name_prefix . 'survey_password_placeholder_text'] ) ) : 'Please enter password';
             // Default texts | End
 
             $default_texts = array(
                 'wrong_shortcode_text'                  => $wrong_shortcode_text,
                 'email_validation_error_text'           => $email_validation_error_text,
                 'redirecting_after_text'                => $redirecting_after_text,
+                'password_placeholder_text'             => $password_placeholder_text,
             );
             // Default texts | End
 

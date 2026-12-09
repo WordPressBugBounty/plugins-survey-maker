@@ -1381,6 +1381,7 @@ class Survey_Maker_Data {
         $wrong_shortcode_text        = (isset($settings_static_texts['wrong_shortcode_text']) && $settings_static_texts['wrong_shortcode_text'] != '') ? stripslashes(esc_attr($settings_static_texts['wrong_shortcode_text'])) : 'Wrong shortcode initialized';
         $email_validation_error_text = (isset($settings_static_texts['email_validation_error_text']) && $settings_static_texts['email_validation_error_text'] != '') ? stripslashes(esc_html($settings_static_texts['email_validation_error_text'])) : 'Must be a valid email address';
         $redirecting_after_text      = (isset($settings_static_texts['redirecting_after_text']) && $settings_static_texts['redirecting_after_text'] != '') ? stripslashes( esc_html( $settings_static_texts['redirecting_after_text'] ) ) : 'Redirecting after';
+        $password_placeholder_text   = (isset($settings_static_texts['password_placeholder_text']) && $settings_static_texts['password_placeholder_text'] != '') ? stripslashes( esc_html( $settings_static_texts['password_placeholder_text'] ) ) : 'Please enter password';
 
         if ($wrong_shortcode_text === 'Wrong shortcode initialized') {
             $wrong_shortcode_text = __('Wrong shortcode initialized', "survey-maker");
@@ -1394,10 +1395,15 @@ class Survey_Maker_Data {
             $redirecting_after_text = __('Redirecting after', "survey-maker");
         }
 
+        if ($password_placeholder_text === 'Please enter password') {
+            $password_placeholder_text = __('Please enter password', "survey-maker");
+        }
+
         $texts = array(
             'wrongShortcode'        => $wrong_shortcode_text,
             'emailValidationError'  => $email_validation_error_text,
             'redirectingAfter'      => $redirecting_after_text,
+            'passwordPlaceholder'   => $password_placeholder_text,
         );
 
         return $texts;

@@ -1364,6 +1364,7 @@ class Survey_Maker_Public {
             }
 
             if($ays_survey_show_password_flag){
+                $password_placeholder_text = ( isset( $this->default_texts['passwordPlaceholder'] ) && $this->default_texts['passwordPlaceholder'] != '' ) ? $this->default_texts['passwordPlaceholder'] : __( 'Please enter password', "survey-maker" );
                 $if_generated = isset($this->options[ $this->name_prefix .'password_type']) && $this->options[ $this->name_prefix .'password_type'] == 'generated_password' ? 'name="' . $this->html_class_prefix . 'password"' : '';
                 $content[] = '<div class="' . $this->html_class_prefix . 'section">';
     
@@ -1377,7 +1378,7 @@ class Survey_Maker_Public {
                         $content[] = '<div style="margin-bottom:10px;">';
                             $content[] = '<div class="' . $this->html_class_prefix . 'question-input-box">';
                                 $content[] = '<input class="' . $this->html_class_prefix . 'remove-default-border ' . $this->html_class_prefix . 'password ' . $this->html_class_prefix . 'question-input ' . 
-                                                $this->html_class_prefix . 'input" type="password" autocomplete="off" tabindex="0" placeholder="Please enter password" '.$if_generated.'/>';
+                                                $this->html_class_prefix . 'input" type="password" autocomplete="off" tabindex="0" placeholder="' . esc_attr( $password_placeholder_text ) . '" '.$if_generated.'/>';
                                 $content[] = '<div class="' . $this->html_class_prefix . 'input-underline" style="margin:0;"></div>';
                                 $content[] = '<div class="' . $this->html_class_prefix . 'input-underline-animation" style="margin:0;"></div>';
                             $content[] = '</div>';

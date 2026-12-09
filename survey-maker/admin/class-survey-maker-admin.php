@@ -1783,7 +1783,7 @@ class Survey_Maker_Admin {
                     // $this->ays_survey_back_to_school_banner_2026($ays_survey_maker_flag);
                     // $this->ays_survey_footer_sale_banner_2026($ays_survey_maker_flag);
                     // $this->ays_survey_halloween_sale_banner_2026($ays_survey_maker_flag);
-                    $this->ays_survey_black_friday_sale_banner_2026($ays_survey_maker_flag);
+                    // $this->ays_survey_black_friday_sale_banner_2026($ays_survey_maker_flag);
 
                 // }
             }
