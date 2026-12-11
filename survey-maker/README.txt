@@ -4,7 +4,7 @@ Donate link: https://ays-pro.com/
 Tags: survey, feedback, form, questionnaire, form builder
 Requires at least: 5.0
 Tested up to: 7.2
-Stable tag: 5.2.4.8
+Stable tag: 5.2.4.9
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -330,6 +330,9 @@ max_input_time 600
 post_max_size 256M
 
 == Changelog ==
+
+= 5.2.4.9 ( Dec 11, 2026 ) =
+* Added: Survey category title shortcode to the General Settings page
 
 = 5.2.4.8 ( Dec 09, 2026 ) =
 * Added: Password field placeholder text option to the General Settings page

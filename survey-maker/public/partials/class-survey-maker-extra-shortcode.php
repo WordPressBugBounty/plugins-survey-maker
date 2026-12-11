@@ -24,6 +24,7 @@ class Ays_Survey_Maker_Extra_Shortcodes_Public {
             "user_wordpress_roles" ,
             "passed_users_count" ,
             "title" ,
+            "category_title" ,
             "creation_date" ,
             "modified_date" ,
             "sections_count" ,
@@ -270,6 +271,74 @@ class Ays_Survey_Maker_Extra_Shortcodes_Public {
     /*
     ==========================================
         Show Survey title | End
+    ==========================================
+    */
+
+    /*
+    ==========================================
+        Show survey category title | Start
+    ==========================================
+    */
+    public function ays_generate_category_title_method( $attr ){
+
+        $id = (isset($attr['id']) && $attr['id'] != '') ? absint( sanitize_text_field($attr['id']) ) : null;
+        $this->default_texts = Survey_Maker_Data::ays_set_default_texts( $this->plugin_name, array() );
+
+        if (is_null($id) || $id == 0 ) {
+            $survey_category_title_html = "<p class='wrong_shortcode_text' style='color:red;'>" . esc_html( $this->default_texts['wrongShortcode'] ) . "</p>";
+            return str_replace(array("\r\n", "\n", "\r"), "\n", $survey_category_title_html);
+        }
+
+        $unique_id = uniqid();
+        $this->unique_id = $unique_id;
+        $this->unique_id_in_class = $id . "-" . $unique_id;
+
+        $survey_category_title_html = $this->ays_survey_category_title_html( $id );
+        return str_replace(array("\r\n", "\n", "\r"), "\n", $survey_category_title_html);
+    }
+
+    public function ays_survey_category_title_html( $id ){
+
+        $results = $this->get_current_survey_category_title( $id );
+
+        if ( $results === '' ) {
+            return '';
+        }
+
+        $html  = '<span class="' . esc_attr( $this->html_name_prefix . 'category-title-box' ) . '"';
+        $html .= ' id="' . esc_attr( $this->html_name_prefix . 'category-title-box-' . $this->unique_id_in_class ) . '"';
+        $html .= ' data-id="' . esc_attr( $this->unique_id ) . '">';
+        $html .= esc_html( $results );
+        $html .= '</span>';
+
+        return $html;
+    }
+
+    public function get_current_survey_category_title( $id ){
+
+        $survey = Survey_Maker_Data::get_survey_by_id( $id );
+
+        if ( empty( $survey ) || empty( $survey->category_ids ) || $survey->status === 'trashed' ) {
+            return '';
+        }
+
+        // A survey can belong to several categories.
+        $category_ids = array_filter( array_map( 'absint', explode( ',', $survey->category_ids ) ) );
+        $category_titles = array();
+
+        foreach ( $category_ids as $category_id ) {
+            $category = Survey_Maker_Data::get_survey_category_by_id( $category_id );
+
+            if ( ! empty( $category ) && $category->title != '' ) {
+                $category_titles[] = sanitize_text_field( stripslashes( $category->title ) );
+            }
+        }
+
+        return implode( ', ', $category_titles );
+    }
+    /*
+    ==========================================
+        Show survey category title | End
     ==========================================
     */
 
