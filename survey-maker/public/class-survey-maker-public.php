@@ -146,7 +146,7 @@ class Survey_Maker_Public {
                 'checkConnection'       => __( 'Please check your connection and try again', "survey-maker" ),
                 'selectPlaceholder'     => __( 'Select an answer', "survey-maker" ),
                 'shareDialog'           => __( 'Share Dialog', "survey-maker" ),
-                'passwordIsWrong'       => __( 'Password is wrong!', "survey-maker" ),
+                'passwordIsWrong'       => ( isset( $this->default_texts['passwordIsWrong'] ) && $this->default_texts['passwordIsWrong'] != '' ) ? $this->default_texts['passwordIsWrong'] : __( 'Password is wrong!', "survey-maker" ),
                 'choose'                => __( 'Choose', "survey-maker" ),
                 'redirectAfter'         => $this->default_texts['redirectingAfter'],
                 'emailValidationError'  => $this->default_texts['emailValidationError'],
