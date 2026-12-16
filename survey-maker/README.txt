@@ -4,7 +4,7 @@ Donate link: https://ays-pro.com/
 Tags: survey, feedback, form, questionnaire, form builder
 Requires at least: 5.0
 Tested up to: 7.2
-Stable tag: 5.2.5.0
+Stable tag: 5.2.5.1
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -330,6 +330,9 @@ max_input_time 600
 post_max_size 256M
 
 == Changelog ==
+
+= 5.2.5.1 ( Dec 16, 2026 ) =
+* Added: Answered questions count message variable on the general settings
 
 = 5.2.5.0 ( Dec 14, 2026 ) =
 * Added: Wrong password message text option to the General Settings page

@@ -1024,6 +1024,55 @@ class Survey_Maker_Data {
         return $content;
     }
 
+    /**
+     * Counts the survey questions the user has actually answered.
+     *
+     * @param string $question_ids       Comma separated question IDs of the survey.
+     * @param array  $answered_questions Submitted answers, keyed by question ID.
+     * @param array  $questions_data     Submitted questions data, keyed by question ID.
+     * @return int
+     */
+    public static function get_answered_questions_count( $question_ids, $answered_questions, $questions_data ){
+        if( ! is_array( $answered_questions ) || empty( $answered_questions ) ){
+            return 0;
+        }
+
+        $count = 0;
+        $question_ids = array_unique( array_filter( array_map( 'absint', explode( ',', (string) $question_ids ) ) ) );
+
+        foreach( $question_ids as $question_id ){
+            if( ! isset( $answered_questions[ $question_id ] ) ){
+                continue;
+            }
+
+            $submitted = $answered_questions[ $question_id ];
+            $other = '';
+            if( is_array( $submitted ) ){
+                $other = isset( $submitted['other'] ) && is_scalar( $submitted['other'] ) ? trim( (string) $submitted['other'] ) : '';
+                $submitted = isset( $submitted['answer'] ) ? $submitted['answer'] : '';
+            }
+
+            $type = isset( $questions_data[ $question_id ]['questionType'] ) ? $questions_data[ $question_id ]['questionType'] : 'radio';
+            $is_choice = in_array( $type, array( 'radio', 'checkbox', 'select', 'yesorno' ), true );
+
+            $is_answered = $other !== '';
+            foreach( (array) $submitted as $value ){
+                $value = is_scalar( $value ) ? trim( (string) $value ) : '';
+
+                // In choice questions "0" is the "Other" option, which counts only when its text is filled in.
+                if( $value !== '' && ! ( $is_choice && $value === '0' ) ){
+                    $is_answered = true;
+                }
+            }
+
+            if( $is_answered ){
+                $count++;
+            }
+        }
+
+        return $count;
+    }
+
     public static function question_type_is($question_id){
         global $wpdb;
         $questions_table = esc_sql( $wpdb->prefix . "aysquiz_questions" );

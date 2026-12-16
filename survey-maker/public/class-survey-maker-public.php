@@ -499,6 +499,7 @@ class Survey_Maker_Public {
                     'user_id'                                   => $user_id,
                     'user_registered'                           => $user_registered,
                     'questions_count'                           => $survey_question_count,
+                    'answered_questions_count'                  => Survey_Maker_Data::get_answered_questions_count( $survey->question_ids, $answered_questions, $questions_data ),
                     'current_date'                              => $survey_current_date,
                     'current_time'                              => $survey_current_time_only,
                     'current_day'                               => $survey_current_day,
@@ -630,19 +631,19 @@ class Survey_Maker_Public {
         $results_submissions = $wpdb->insert(
             $submissions_table,
             array(
-                'survey_id' => absint( intval( $survey->id ) ),
-                'questions_ids' => $questions_ids,
-                'user_id' => $user_id,
-                'user_ip' => $user_ip,
-                'user_name' => $user_name,
-                'user_email' => $user_email,
-                'start_date' => $start_date,
-                'end_date' => $end_date,
-                'submission_date' => $end_date,
-                'duration' => $duration,
-                'questions_count' => $questions_count,
-                'unique_code' => $unique_code,
-                'options' => json_encode($options)
+                'survey_id'         => absint( intval( $survey->id ) ),
+                'questions_ids'     => $questions_ids,
+                'user_id'           => $user_id,
+                'user_ip'           => $user_ip,
+                'user_name'         => $user_name,
+                'user_email'        => $user_email,
+                'start_date'        => $start_date,
+                'end_date'          => $end_date,
+                'submission_date'   => $end_date,
+                'duration'          => $duration,
+                'questions_count'   => $questions_count,
+                'unique_code'       => $unique_code,
+                'options'           => json_encode($options)
             ),
             array(
                 '%d', // survey_id
@@ -767,17 +768,17 @@ class Survey_Maker_Public {
             $results_submissions_quests = $wpdb->insert(
                 $submissions_questions_table,
                 array(
-                    'submission_id' => intval( $submission_id ),
-                    'question_id' => intval( $qid ),
-                    'section_id' => intval( $section_id ),
-                    'survey_id' => intval( $survey->id ),
-                    'user_id' => $user_id,
-                    'answer_id' => intval( $answer_id ),
-                    'user_answer' => $user_answer,
-                    'user_variant' => $user_variant,
-                    'user_explanation' => '',
-                    'type' => $question_type,
-                    'options' => json_encode( $questions_options )
+                    'submission_id'     => intval( $submission_id ),
+                    'question_id'       => intval( $qid ),
+                    'section_id'        => intval( $section_id ),
+                    'survey_id'         => intval( $survey->id ),
+                    'user_id'           => $user_id,
+                    'answer_id'         => intval( $answer_id ),
+                    'user_answer'       => $user_answer,
+                    'user_variant'      => $user_variant,
+                    'user_explanation'  => '',
+                    'type'              => $question_type,
+                    'options'           => json_encode( $questions_options )
                 ),
                 array(
                     '%d', // submission_id

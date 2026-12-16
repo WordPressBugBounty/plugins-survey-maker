@@ -236,6 +236,7 @@
         '%%survey_category_description%%'                   => __('Survey Category Description', "survey-maker"),
         '%%survey_id%%'                                     => __('Survey ID', "survey-maker"),
         '%%questions_count%%'                               => __('Questions Count', "survey-maker"),
+        '%%answered_questions_count%%'                      => __('Answered Questions Count', "survey-maker"),
         '%%current_date%%'                                  => __('Current Date', "survey-maker"),
         '%%current_time%%'                                  => __('Current Time', "survey-maker"),
         '%%current_day%%'                                   => __('Current Day', "survey-maker"),

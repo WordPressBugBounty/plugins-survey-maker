@@ -295,6 +295,7 @@ if ( ! defined( 'ABSPATH' ) ) {
             'current_survey_page_link'                          => __('Prints the webpage link where the current survey is posted.' , "survey-maker"),  
             'current_survey_page_title'                         => __('Prints the webpage title where the current survey is posted.' , "survey-maker"),  
             'questions_count'                                   => __('The number of the questions of the given survey.' , "survey-maker"), 
+            'answered_questions_count'                          => __('The number of the questions answered by the user in the given survey.' , "survey-maker"),
             'sections_count'                                    => __('The number of the sections of the given survey.' , "survey-maker"),  
             'submission_count'                                  => __('Shows the submission count of a particular survey.' , "survey-maker"),   
             'creation_date'                                     => __('The creation date of the survey.' , "survey-maker"),
