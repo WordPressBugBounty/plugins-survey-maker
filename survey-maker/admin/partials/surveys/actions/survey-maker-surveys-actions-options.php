@@ -241,6 +241,7 @@
         '%%current_time%%'                                  => __('Current Time', "survey-maker"),
         '%%current_day%%'                                   => __('Current Day', "survey-maker"),
         '%%current_month%%'                                 => __('Current Month', "survey-maker"),
+        '%%current_year%%'                                  => __('Current Year', "survey-maker"),
         '%%unique_code%%'                                   => __('Unique Code', "survey-maker"),
         '%%sections_count%%'                                => __('Sections Count', "survey-maker"),
         '%%user_registered%%'                               => __('Users Registered', "survey-maker"),

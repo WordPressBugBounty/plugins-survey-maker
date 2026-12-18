@@ -384,6 +384,9 @@ class Survey_Maker_Public {
                 // Current month
                 $survey_current_month  = date_i18n( 'F', strtotime( $survey_request_end_date ) );
 
+                // Current year
+                $survey_current_year  = date_i18n( 'Y', strtotime( $survey_request_end_date ) );
+
                 // Get survey author
                 $current_survey_user_data = get_userdata( $survey->author_id );
                 $current_survey_author = '';
@@ -504,6 +507,7 @@ class Survey_Maker_Public {
                     'current_time'                              => $survey_current_time_only,
                     'current_day'                               => $survey_current_day,
                     'current_month'                             => $survey_current_month,
+                    'current_year'                              => $survey_current_year,
                     'unique_code'                               => $result_unique_code,
                     'sections_count'                            => $survey_sections_count,
                     'users_count'                               => $survey_passed_users_count,

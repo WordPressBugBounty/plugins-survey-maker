@@ -251,6 +251,7 @@ if ( ! defined( 'ABSPATH' ) ) {
             'current_time'                                      => __('The time of the submission survey.' , "survey-maker"),
             'current_day'                                       => __('The day of the submission survey.' , "survey-maker"),
             'current_month'                                     => __('The month of the submission survey.' , "survey-maker"),
+            'current_year'                                      => __('The year of the submission survey.' , "survey-maker"),
             'unique_code'                                       => __('Use to identify the uniqueness of each attempt.' , "survey-maker"),  
             'post_id'                                           => __('The ID of the current post.' , "survey-maker"),
             'home_page_url'                                     => __('The URL of the home page.' , "survey-maker"),
