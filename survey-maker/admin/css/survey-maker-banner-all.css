@@ -2679,3 +2679,525 @@ div#ays-survey-new-mega-bundle-dicount-month-main-2024 button.notice-dismiss:bef
 }
 
 /* Halloween Sale Banner 2026 | End */
+
+/* Christmas Banner 2026 | Start */
+
+#ays-survey-christmas-banner-2026,
+#ays-survey-christmas-banner-2026 *,
+#ays-survey-christmas-banner-2026 *::before,
+#ays-survey-christmas-banner-2026 *::after {
+    box-sizing: border-box
+}
+
+#ays-survey-christmas-banner-2026 {
+    --ays-survey-christmas-banner-2026-ivory: #FBF1DE;
+    --ays-survey-christmas-banner-2026-gold: #E2C285;
+    --ays-survey-christmas-banner-2026-gold-soft: rgba(226, 194, 133, .55);
+    --ays-survey-christmas-banner-2026-burgundy: #450D20;
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: none;
+    min-height: 114px;
+    container-type: inline-size;
+    container-name: ays-survey-christmas-banner-2026;
+    margin: 20px 20px 16px 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 10px;
+    box-shadow: none;
+    background: radial-gradient(ellipse 60% 140% at 30% 50%, rgba(160, 40, 70, .35), transparent 70%), linear-gradient(100deg, #450D20 0%, #801A35 55%, #5E1228 100%);
+    font-family: "Jost", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ays-survey-christmas-banner-2026-ivory);
+    line-height: 1;
+    text-align: left
+}
+
+#ays-survey-christmas-banner-2026::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(226, 194, 133, .22);
+    border-radius: 6px;
+    pointer-events: none
+}
+
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-ornaments {
+    position: absolute;
+    top: 0;
+    left: 14px;
+    width: 150px;
+    height: 114px;
+    pointer-events: none
+}
+
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-ornaments-right {
+    display: none
+}
+
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-sparkles {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none
+}
+
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-inner {
+    position: relative;
+    z-index: 1;
+    height: 114px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 0 56px 0 190px
+}
+
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-left {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    white-space: nowrap
+}
+
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 7px
+}
+
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-product {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: .2px;
+    color: var(--ays-survey-christmas-banner-2026-ivory)
+}
+
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-script {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 25px;
+    letter-spacing: .2px;
+    color: var(--ays-survey-christmas-banner-2026-ivory)
+}
+
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-script-link,
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-script-link:visited {
+    color: inherit !important;
+    font: inherit;
+    letter-spacing: inherit;
+    text-decoration: none !important;
+    box-shadow: none !important
+}
+
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-script-link:hover,
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-script-link:focus {
+    color: inherit !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px
+}
+
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-script-link:focus-visible {
+    outline: 2px solid var(--ays-survey-christmas-banner-2026-gold);
+    outline-offset: 3px
+}
+
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-rule {
+    width: 1px;
+    height: 52px;
+    background: linear-gradient(transparent, var(--ays-survey-christmas-banner-2026-gold), transparent)
+}
+
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-off {
+    font-weight: 600;
+    font-size: 62px;
+    letter-spacing: -1px;
+    color: var(--ays-survey-christmas-banner-2026-ivory);
+    text-shadow: 0 2px 18px rgba(0, 0, 0, .25)
+}
+
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-off span {
+    background: linear-gradient(180deg, #F7E2B0 0%, #D7B06A 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none
+}
+
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-middle {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    white-space: nowrap
+}
+
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .6px;
+    color: var(--ays-survey-christmas-banner-2026-gold)
+}
+
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-code {
+    all: unset;
+    box-sizing: border-box;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px 12px 22px;
+    border: 1px solid var(--ays-survey-christmas-banner-2026-gold-soft);
+    border-radius: 10px;
+    background: rgba(69, 13, 32, .35);
+    cursor: pointer;
+    font-family: "Jost", "Helvetica Neue", Arial, sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 3.5px;
+    color: var(--ays-survey-christmas-banner-2026-ivory);
+    transition: border-color .2s ease, background-color .2s ease
+}
+
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-code:hover {
+    border-color: var(--ays-survey-christmas-banner-2026-gold);
+    background: rgba(69, 13, 32, .6)
+}
+
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-code:focus-visible {
+    outline: 2px solid var(--ays-survey-christmas-banner-2026-gold);
+    outline-offset: 3px
+}
+
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-copy-icon {
+    width: 17px;
+    height: 17px;
+    color: var(--ays-survey-christmas-banner-2026-gold);
+    flex: none
+}
+
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-toast {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(.96);
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--ays-survey-christmas-banner-2026-gold);
+    color: var(--ays-survey-christmas-banner-2026-burgundy);
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease
+}
+
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-code.ays-survey-christmas-banner-2026-copied .ays-survey-christmas-banner-2026-toast {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1)
+}
+
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-cta,
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-cta:visited {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 30px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #F0D9A6 0%, #D8B577 100%);
+    color: var(--ays-survey-christmas-banner-2026-burgundy);
+    font-family: "Jost", "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(30, 4, 12, .35), inset 0 1px 0 rgba(255, 255, 255, .5);
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease
+}
+
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-cta svg {
+    width: 16px;
+    height: 16px;
+    transition: transform .2s ease
+}
+
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-cta:hover,
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-cta:focus {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+    box-shadow: 0 10px 24px rgba(30, 4, 12, .45), inset 0 1px 0 rgba(255, 255, 255, .6);
+    color: var(--ays-survey-christmas-banner-2026-burgundy)
+}
+
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-cta:hover svg {
+    transform: translateX(3px)
+}
+
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-cta:focus-visible {
+    outline: 2px solid var(--ays-survey-christmas-banner-2026-ivory);
+    outline-offset: 3px;
+    box-shadow: none
+}
+
+#ays-survey-christmas-banner-2026 .notice-dismiss {
+    top: 8px;
+    right: 8px;
+    z-index: 3
+}
+
+#ays-survey-christmas-banner-2026 .notice-dismiss:before {
+    color: var(--ays-survey-christmas-banner-2026-gold) !important;
+    font-size: 18px
+}
+
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-dismiss {
+    position: absolute;
+    right: 18px;
+    bottom: 8px;
+    z-index: 3
+}
+
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-dismiss form {
+    margin: 0
+}
+
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-dismiss #ays-survey-dismiss-buttons-content .ays-button {
+    height: 18px !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: rgba(251, 241, 222, .6) !important;
+    font-size: 10px !important;
+    line-height: 18px !important;
+    text-decoration: underline;
+    box-shadow: none !important;
+    cursor: pointer
+}
+
+#ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-dismiss #ays-survey-dismiss-buttons-content .ays-button:hover {
+    color: var(--ays-survey-christmas-banner-2026-ivory) !important
+}
+
+@container ays-survey-christmas-banner-2026 (max-width: 1480px) {
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-inner {
+        padding: 0 36px 0 170px;
+        gap: 24px
+    }
+
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-script {
+        font-size: 23px
+    }
+
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-product {
+        font-size: 25px
+    }
+
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-off {
+        font-size: 54px
+    }
+
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-left {
+        gap: 20px
+    }
+}
+
+@container ays-survey-christmas-banner-2026 (max-width: 1360px) {
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-ornaments {
+        left: 4px;
+        width: 120px
+    }
+
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-inner {
+        padding: 0 24px 0 132px;
+        gap: 18px
+    }
+
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-script {
+        font-size: 21px
+    }
+
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-product {
+        font-size: 22px
+    }
+
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-off {
+        font-size: 46px
+    }
+
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-code {
+        font-size: 16px;
+        letter-spacing: 2.5px;
+        padding: 10px 14px 10px 16px
+    }
+
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-cta {
+        padding: 13px 22px;
+        font-size: 14px
+    }
+}
+
+@container ays-survey-christmas-banner-2026 (max-width: 1000px) {
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-rule {
+        display: none
+    }
+
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-left {
+        gap: 16px
+    }
+
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-heading {
+        gap: 5px
+    }
+
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-product {
+        font-size: 20px
+    }
+
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-script {
+        font-size: 19px
+    }
+
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-off {
+        font-size: 40px
+    }
+}
+
+@container ays-survey-christmas-banner-2026 (max-width: 960px) {
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-ornaments {
+        left: 8px;
+        width: 96px;
+        height: auto
+    }
+
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-ornaments-right {
+        display: block;
+        position: absolute;
+        top: 0;
+        right: 28px;
+        width: 96px;
+        height: auto;
+        transform: scaleX(-1);
+        pointer-events: none
+    }
+
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-sparkles {
+        display: none
+    }
+
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-inner {
+        flex-wrap: wrap;
+        height: auto;
+        min-height: 114px;
+        align-items: flex-end;
+        align-content: center;
+        justify-content: center;
+        padding: 26px 24px 38px;
+        gap: 18px 16px;
+        text-align: center
+    }
+
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-left {
+        width: 100%;
+        justify-content: center;
+        gap: 18px
+    }
+
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-heading {
+        align-items: center
+    }
+
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-rule {
+        display: block;
+        height: 44px
+    }
+
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-middle {
+        align-items: center
+    }
+
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-dismiss {
+        right: 50%;
+        transform: translateX(50%)
+    }
+}
+
+@container ays-survey-christmas-banner-2026 (max-width: 520px) {
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-ornaments {
+        left: 4px;
+        width: 70px
+    }
+
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-ornaments-right {
+        right: 22px;
+        width: 70px
+    }
+
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-inner {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: center;
+        padding: 24px 18px 38px;
+        gap: 14px
+    }
+
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-left {
+        flex-direction: column;
+        gap: 10px
+    }
+
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-rule {
+        width: 56px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--ays-survey-christmas-banner-2026-gold), transparent)
+    }
+
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-off {
+        font-size: 46px
+    }
+
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-middle,
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-right {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center
+    }
+
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-code,
+    #ays-survey-christmas-banner-2026 .ays-survey-christmas-banner-2026-cta {
+        width: 100%;
+        max-width: 260px;
+        justify-content: center
+    }
+}
+
+@media screen and (max-width: 782px) {
+    #ays-survey-christmas-banner-2026 {
+        margin: 16px 0
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #ays-survey-christmas-banner-2026 * {
+        transition: none !important
+    }
+}
+
+/* Christmas Banner 2026 | End */
+
