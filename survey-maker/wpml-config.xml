@@ -4,4 +4,7 @@
       <key name="shortcode"/>
     </gutenberg-block>
   </gutenberg-blocks>
+  <allow-translatable-job-fields>
+    <allow-translatable-job-field type="/./" value="/^\[ays_survey id=\d+\]$/"/>
+  </allow-translatable-job-fields>
 </wpml-config>

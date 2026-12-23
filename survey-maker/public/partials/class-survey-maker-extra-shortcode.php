@@ -25,6 +25,7 @@ class Ays_Survey_Maker_Extra_Shortcodes_Public {
             "passed_users_count" ,
             "title" ,
             "category_title" ,
+            "category_description" ,
             "creation_date" ,
             "modified_date" ,
             "last_submission_date" ,
@@ -340,6 +341,86 @@ class Ays_Survey_Maker_Extra_Shortcodes_Public {
     /*
     ==========================================
         Show survey category title | End
+    ==========================================
+    */
+
+    /*
+    ==========================================
+        Show survey category description | Start
+    ==========================================
+    */
+    public function ays_generate_category_description_method( $attr ){
+
+        $id = (isset($attr['id']) && $attr['id'] != '') ? absint( sanitize_text_field($attr['id']) ) : null;
+        $this->default_texts = Survey_Maker_Data::ays_set_default_texts( $this->plugin_name, array() );
+
+        if (is_null($id) || $id == 0 ) {
+            $survey_category_description_html = "<p class='wrong_shortcode_text' style='color:red;'>" . esc_html( $this->default_texts['wrongShortcode'] ) . "</p>";
+            return str_replace(array("\r\n", "\n", "\r"), "\n", $survey_category_description_html);
+        }
+
+        $unique_id = uniqid();
+        $this->unique_id = $unique_id;
+        $this->unique_id_in_class = $id . "-" . $unique_id;
+
+        $survey_category_description_html = $this->ays_survey_category_description_html( $id );
+        return str_replace(array("\r\n", "\n", "\r"), "\n", $survey_category_description_html);
+    }
+
+    public function ays_survey_category_description_html( $id ){
+
+        $results = $this->get_current_survey_category_description( $id );
+
+        if ( empty( $results ) ) {
+            return '';
+        }
+
+        $html  = '<div class="' . esc_attr( $this->html_name_prefix . 'category-description-box' ) . '"';
+        $html .= ' id="' . esc_attr( $this->html_name_prefix . 'category-description-box-' . $this->unique_id_in_class ) . '"';
+        $html .= ' data-id="' . esc_attr( $this->unique_id ) . '">';
+        foreach ( $results as $description ) {
+            $html .= '<div class="' . esc_attr( $this->html_name_prefix . 'category-description-item' ) . '">' . $description . '</div>';
+        }
+        $html .= '</div>';
+
+        return $html;
+    }
+
+    public function get_current_survey_category_description( $id ){
+
+        $survey = Survey_Maker_Data::get_survey_by_id( $id );
+
+        if ( empty( $survey ) || empty( $survey->category_ids ) || $survey->status === 'trashed' ) {
+            return array();
+        }
+
+        $allowed_html = Survey_Maker_Data::ays_survey_custom_allowed_html();
+
+        // A survey can belong to several categories.
+        $category_ids = array_filter( array_map( 'absint', explode( ',', $survey->category_ids ) ) );
+        $category_descriptions = array();
+
+        foreach ( $category_ids as $category_id ) {
+            $category = Survey_Maker_Data::get_survey_category_by_id( $category_id );
+
+            if ( empty( $category ) || ( isset( $category->status ) && $category->status === 'trashed' ) ) {
+                continue;
+            }
+
+            $description = isset( $category->description ) ? trim( stripslashes( $category->description ) ) : '';
+            if ( $description === '' ) {
+                continue;
+            }
+
+            // Shortcodes inside the description are not run, so the shortcode can not call itself.
+            $category_descriptions[] = wp_kses( wpautop( $description ), $allowed_html );
+        }
+
+        return $category_descriptions;
+    }
+    /*
+    ==========================================
+        Show survey category description | End
     ==========================================
     */
 
