@@ -32,6 +32,7 @@ class Ays_Survey_Maker_Extra_Shortcodes_Public {
             "sections_count" ,
             "questions_count" ,
             "categories_count" ,
+            "all_questions_count" ,
             "current_author" ,
         );
 
@@ -856,6 +857,75 @@ class Ays_Survey_Maker_Extra_Shortcodes_Public {
         /*
     ==========================================
         Show users lastname | End
+    ==========================================
+    */
+
+    /*
+    ==========================================
+        Show all questions count | Start
+    ==========================================
+    */
+    public function ays_generate_all_questions_count_method(){
+
+        $unique_id = uniqid();
+        $this->unique_id = $unique_id;
+        $this->unique_id_in_class = $unique_id;
+
+        $all_questions_count_html = $this->ays_survey_all_questions_count_html();
+
+        return str_replace(array("\r\n", "\n", "\r"), "\n", $all_questions_count_html);
+    }
+
+    public function ays_survey_all_questions_count_html(){
+
+        $results_count = $this->ays_survey_get_all_questions_count();
+
+        if ( $results_count == 0 ) {
+            return "<p style='text-align: center;font-style:italic;'>" . esc_html__( "There are no results yet.", "survey-maker" ) . "</p>";
+        }
+
+        $html  = '<span class="' . esc_attr( $this->html_name_prefix . 'all-questions-count' ) . '"';
+        $html .= ' id="' . esc_attr( $this->html_name_prefix . 'all-questions-count-' . $this->unique_id_in_class ) . '"';
+        $html .= ' data-id="' . esc_attr( $this->unique_id ) . '">';
+        $html .= absint( $results_count );
+        $html .= '</span>';
+
+        return $html;
+    }
+
+    public static function ays_survey_get_all_questions_count(){
+        global $wpdb;
+
+        $surveys_table   = esc_sql( $wpdb->prefix . SURVEY_MAKER_DB_PREFIX . "surveys" );
+        $questions_table = esc_sql( $wpdb->prefix . SURVEY_MAKER_DB_PREFIX . "questions" );
+
+        // Only the questions of published surveys are counted. Questions of trashed surveys stay in the questions table.
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom plugin table; the table name is built from $wpdb->prefix and escaped with esc_sql().
+        $surveys_question_ids = $wpdb->get_col( "SELECT `question_ids` FROM `{$surveys_table}` WHERE `status` = 'published'" );
+
+        $question_ids = array();
+        foreach ( $surveys_question_ids as $survey_question_ids ) {
+            foreach ( wp_parse_id_list( $survey_question_ids ) as $question_id ) {
+                if ( $question_id > 0 ) {
+                    $question_ids[ $question_id ] = $question_id;
+                }
+            }
+        }
+
+        if ( empty( $question_ids ) ) {
+            return 0;
+        }
+
+        // Skip IDs whose question rows do not exist anymore.
+        $question_ids_sql = implode( ',', array_map( 'absint', $question_ids ) );
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom plugin table; the ID list is sanitized with absint().
+        $count = $wpdb->get_var( "SELECT COUNT(*) FROM `{$questions_table}` WHERE `id` IN ({$question_ids_sql})" );
+
+        return absint( $count );
+    }
+    /*
+    ==========================================
+        Show all questions count | End
     ==========================================
     */
 

@@ -1741,6 +1741,25 @@ if ( ! defined( 'ABSPATH' ) ) {
                                     </div>
                                 </div>
                             </div>
+                            <hr>
+                            <div class="form-group row" style="padding:0px;margin:0;">
+                                <div class="col-sm-12" style="padding:20px;">
+                                    <div class="form-group row">
+                                        <div class="col-sm-4">
+                                            <label for="ays_survey_all_questions_count">
+                                                <?php echo esc_html__( "Show all questions count", "survey-maker" ); ?>
+                                                <a class="ays_help" data-toggle="tooltip" title="<?php echo esc_attr( __("Put this shortcode on a page to show the total count of questions in all published surveys. The questions of trashed surveys are not counted.","survey-maker") ); ?>">
+                                                    <i class="ays_fa ays_fa_info_circle"></i>
+                                                </a>
+                                            </label>
+                                            <span class="ays_survey_small_hint_text"><?php echo esc_html__( "Put this shortcode on a page to show the total count of questions in all published surveys.", "survey-maker" ); ?></span>
+                                        </div>
+                                        <div class="col-sm-8">
+                                            <input type="text" id="ays_survey_all_questions_count" class="ays-text-input" onclick="this.setSelectionRange(0, this.value.length)" readonly="" value='[ays_survey_all_questions_count]'>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </fieldset> <!-- Extra shortcodes -->
                         <hr>
                         <fieldset>
