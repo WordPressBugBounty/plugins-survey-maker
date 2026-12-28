@@ -51,6 +51,7 @@
         'survey_title_font_size_for_mobile'                 => 30,
         'survey_title_letter_spacing'                       => 0,
         'survey_title_letter_spacing_mobile'                => 0,
+        'survey_title_text_transform'                       => 'none',
         'survey_title_box_shadow_enable'                    => 'off',
         'survey_title_box_shadow_color'                     => '#333',
         'survey_title_text_shadow_x_offset'                 => 0,
@@ -765,6 +766,10 @@
 
         // Survey title letter spacing mobile
         $survey_title_letter_spacing_mobile = (isset( $options[ $name_prefix . 'title_letter_spacing_mobile' ] ) && $options[ $name_prefix . 'title_letter_spacing_mobile' ] != '' && $options[ $name_prefix . 'title_letter_spacing_mobile' ] != '0') ? esc_attr( $options[ $name_prefix . 'title_letter_spacing_mobile' ] ) : $survey_title_letter_spacing;
+
+        // Survey title text transform
+        $survey_title_text_transform_values = array( 'none', 'capitalize', 'uppercase', 'lowercase' );
+        $survey_title_text_transform = (isset( $options[ $name_prefix . 'title_text_transform' ] ) && in_array( $options[ $name_prefix . 'title_text_transform' ], $survey_title_text_transform_values, true )) ? $options[ $name_prefix . 'title_text_transform' ] : 'none';
 
         // Survey title box shadow
         $survey_title_box_shadow_enable = (isset( $options[ $name_prefix . 'title_box_shadow_enable' ] ) && $options[ $name_prefix . 'title_box_shadow_enable' ] == 'on') ? true : false;

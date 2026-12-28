@@ -467,6 +467,11 @@ class Surveys_List_Table extends WP_List_Table {
             // Survey title letter spacing mobile
             $survey_title_letter_spacing_mobile = (isset( $_POST[ $name_prefix . 'survey_title_letter_spacing_mobile' ] ) && $_POST[ $name_prefix . 'survey_title_letter_spacing_mobile' ] != '' && $_POST[ $name_prefix . 'survey_title_letter_spacing_mobile' ] != '0' ) ? absint(intval(sanitize_text_field( wp_unslash( $_POST[ $name_prefix . 'survey_title_letter_spacing_mobile' ] ) ))) : '0';
 
+            // Survey title text transform
+            $survey_title_text_transform_values = array( 'none', 'capitalize', 'uppercase', 'lowercase' );
+            $survey_title_text_transform = isset( $_POST[ $name_prefix . 'survey_title_text_transform' ] ) ? sanitize_text_field( wp_unslash( $_POST[ $name_prefix . 'survey_title_text_transform' ] ) ) : 'none';
+            $survey_title_text_transform = in_array( $survey_title_text_transform, $survey_title_text_transform_values, true ) ? $survey_title_text_transform : 'none';
+
             // Survey title box shadow
             $survey_title_box_shadow_enable = (isset( $_POST[ $name_prefix . 'survey_title_box_shadow_enable' ] ) && $_POST[ $name_prefix . 'survey_title_box_shadow_enable' ] == 'on' ) ? 'on' : 'off';
 
@@ -1173,6 +1178,7 @@ class Surveys_List_Table extends WP_List_Table {
                 'survey_title_font_size_for_mobile'    => $survey_title_font_size_for_mobile,
                 'survey_title_letter_spacing'          => $survey_title_letter_spacing,
                 'survey_title_letter_spacing_mobile'   => $survey_title_letter_spacing_mobile,
+                'survey_title_text_transform'          => $survey_title_text_transform,
                 'survey_title_box_shadow_enable'       => $survey_title_box_shadow_enable,
                 'survey_title_box_shadow_color'        => $survey_title_box_shadow_color,
                 'survey_title_text_shadow_x_offset'    => $survey_title_text_shadow_x_offset,

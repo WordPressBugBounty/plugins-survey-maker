@@ -3306,6 +3306,7 @@ class Survey_Maker_Public {
                 text-align: ' . $this->options[ $this->name_prefix . 'title_alignment' ] . ';
                 font-size: ' . $this->options[ $this->name_prefix . 'title_font_size' ] . 'px;
                 letter-spacing: ' . $this->options[ $this->name_prefix . 'title_letter_spacing' ] . 'px;
+                text-transform: ' . esc_attr( $this->options[ $this->name_prefix . 'title_text_transform' ] ) . ';
                 '. $survey_title_box_shadow_class .'
             }
 

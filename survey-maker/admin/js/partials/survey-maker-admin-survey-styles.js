@@ -454,6 +454,8 @@
             $(document).find("#ays_survey_title_letter_spacing").val(0);
             // Survey title letter spacing
             $(document).find("#ays_survey_title_letter_spacing_mobile").val(0);
+            // Survey title text transform
+            $(document).find("#ays_survey_title_text_transform").aysDropdown('set selected', 'none');
             // Disabel title box shadow            
             $(document).find("#ays_survey_title_box_shadow_enable").prop('checked' , false).change();
             // Section title font size

@@ -142,6 +142,10 @@ class Survey_Maker_Data {
         // Survey title letter spacing mobile
         $settings[ $name_prefix . 'title_letter_spacing_mobile' ] = (isset( $options[ $name_prefix . 'title_letter_spacing_mobile' ] ) && $options[ $name_prefix . 'title_letter_spacing_mobile' ] != '' && $options[ $name_prefix . 'title_letter_spacing_mobile' ] != '0' ) ? esc_attr( $options[ $name_prefix . 'title_letter_spacing_mobile' ] ) : $settings[ $name_prefix . 'title_letter_spacing' ];
 
+        // Survey title text transform
+        $title_text_transform_values = array( 'none', 'capitalize', 'uppercase', 'lowercase' );
+        $settings[ $name_prefix . 'title_text_transform' ] = (isset( $options[ $name_prefix . 'title_text_transform' ] ) && in_array( $options[ $name_prefix . 'title_text_transform' ], $title_text_transform_values, true ) ) ? $options[ $name_prefix . 'title_text_transform' ] : 'none';
+
         // Survey title font size mobile
         $settings[ $name_prefix . 'title_font_size_for_mobile' ] = (isset( $options[ $name_prefix . 'title_font_size_for_mobile' ] ) && $options[ $name_prefix . 'title_font_size_for_mobile' ] != '' && $options[ $name_prefix . 'title_font_size_for_mobile' ] != '0' ) ? esc_attr( $options[ $name_prefix . 'title_font_size_for_mobile' ] ) : 30;
 

@@ -685,6 +685,37 @@ if ( ! defined( 'ABSPATH' ) ) {
                     <hr/>
                     <div class="form-group row">
                         <div class="col-sm-5">
+                            <label for="ays_survey_title_text_transform">
+                                <?php echo esc_html__('Survey title text transform',"survey-maker")?>
+                                <a class="ays_help" data-toggle="tooltip" title="<?php echo esc_attr__('Specify the text transformation of the survey title, such as converting to uppercase or lowercase.',"survey-maker"); ?>">
+                                    <i class="ays_fa ays_fa_info_circle"></i>
+                                </a>
+                            </label>
+                        </div>
+                        <div class="col-sm-7 ays_divider_left">
+                            <div class="row">
+                                <div class="col-sm-5">
+                                    <label for='ays_survey_title_text_transform'>
+                                        <?php echo esc_html__('On desktop', "survey-maker"); ?>
+                                        <a class="ays_help" data-toggle="tooltip" title="<?php echo esc_attr__('Specify the text transformation of the survey title, such as converting to uppercase or lowercase for desktop devices.',"survey-maker")?>">
+                                            <i class="ays_fa ays_fa_info_circle"></i>
+                                        </a>
+                                    </label>
+                                </div>
+                                <div class="col-sm-7 ays_survey_display_flex_width">
+                                    <select class="ays-text-input ays-text-input-short ays_survey_aysDropdown ays-survey-aysDropdown-answer-view " id="ays_survey_title_text_transform" name="ays_survey_title_text_transform">
+                                        <option value="none" <?php echo ($survey_title_text_transform == 'none') ? 'selected' : ''; ?>><?php echo esc_html__('Default',"survey-maker"); ?></option>
+                                        <option value="capitalize" <?php echo ($survey_title_text_transform == 'capitalize') ? 'selected' : ''; ?>><?php echo esc_html__('Capitalize',"survey-maker"); ?></option>
+                                        <option value="uppercase" <?php echo ($survey_title_text_transform == 'uppercase') ? 'selected' : ''; ?>><?php echo esc_html__('Uppercase',"survey-maker"); ?></option>
+                                        <option value="lowercase" <?php echo ($survey_title_text_transform == 'lowercase') ? 'selected' : ''; ?>><?php echo esc_html__('Lowercase',"survey-maker"); ?></option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div> <!-- Survey title text transform -->
+                    <hr/>
+                    <div class="form-group row">
+                        <div class="col-sm-5">
                             <label for='<?php echo esc_attr($html_name_prefix); ?>survey_title_box_shadow_enable'>
                                 <?php echo esc_html__('Survey title box shadow', "survey-maker"); ?>
                                 <a class="ays_help" data-toggle="tooltip" title="<?php echo esc_attr__('Specify the text shadow of the survey title.',"survey-maker")?>">
